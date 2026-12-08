@@ -73,8 +73,9 @@
       "1VuAamHM7P3VQQEXYGG3Uu"
     ];
 
-            const baseUrl = "https://open." + "spotify" + ".com/track/";
-    document.getElementById("play-btn").href = baseUrl + trackIds;
+    const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
+    const baseUrl = "https://open." + "spotify" + ".com/track/";
+    document.getElementById("play-btn").href = baseUrl + randomId;
   </script>
 </body>
 </html>
