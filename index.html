@@ -13,32 +13,32 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
       margin: 0;
       text-align: center;
       padding: 20px;
+      box-sizing: border-box;
     }
-    h1 { font-size: 28px; margin-bottom: 10px; }
-    p { font-size: 16px; opacity: 0.9; margin-bottom: 30px; line-height: 1.5; }
-    .btn {
-      background-color: #d42426;
-      color: white;
-      text-decoration: none;
-      padding: 18px 36px;
-      font-size: 20px;
-      font-weight: bold;
-      border-radius: 50px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-      transition: transform 0.2s;
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    p { font-size: 16px; opacity: 0.9; margin-bottom: 24px; }
+    .player-box {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
-    .btn:active { transform: scale(0.95); }
-    .footer { margin-top: 40px; font-size: 13px; opacity: 0.7; }
+    .footer { margin-top: 30px; font-size: 13px; opacity: 0.7; line-height: 1.5; }
   </style>
 </head>
 <body>
   <h1>🎅 Merry Christmas!</h1>
   <p>Random Christmas song for you.</p>
-  <a id="play-btn" class="btn" href="#">🎁 Spotify</a>
+  
+  <div class="player-box">
+    <iframe id="spotify-player" style="border-radius:12px" src="" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+
   <div class="footer">Merry Christmas! Wishing you peace, joy, and a wonderful holiday season.<br>William So 2027</div>
 
   <script>
@@ -74,8 +74,8 @@
     ];
 
     const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
-    const baseUrl = "https://open." + "spotify" + ".com/track/";
-    document.getElementById("play-btn").href = baseUrl + randomId;
+    const embedUrl = "https://open." + "spotify" + ".com/embed/track/" + randomId + "?utm_source=generator";
+    document.getElementById("spotify-player").src = embedUrl;
   </script>
 </body>
 </html>
