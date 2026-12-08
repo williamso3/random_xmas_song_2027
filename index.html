@@ -1,48 +1,80 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="zh-HK">
 <head>
   <meta charset="utf-8">
-  <title>Loading...</title>
-  <script>
-    // 在這裡放入你想隨機跳轉的網址清單
-    const urls = [
-      "spotify:track:6tjituizSxwSmBB5vtgHZE",
-      "spotify:track:2FRnf9qhLbvw8fu4IBXx78",
-      "spotify:track:7uoFMmxln0GPXQ0AcCBXRq",
-      "spotify:track:0bYg9bo50gSsH3LtXe2SQn",
-      "spotify:track:09OojFvtrM9YRzRjnXqJjA",
-      "spotify:track:3hBXvHLlTHvnbwrPbeoyAj",
-      "spotify:track:3VTNVsTTu05dmTsVFrmGpK",
-      "spotify:track:2O3MQ6H3gjrIWDcpeTrikT",
-      "spotify:track:4fzyvSu73BhGvi96p2zwjL",
-      "spotify:track:0lLdorYw7lVrJydTINhWdI",
-      "spotify:track:7MSYSOobsombc1mbDWFxtD",
-      "spotify:track:3bH2Eu9A9ymI4UnGHRmoXg",
-      "spotify:track:3Z3QhZAZpqwZa1phsbQ3JZ",
-      "spotify:track:3QIoEi8Enr9uHffwInGIsC",
-      "spotify:track:18uSfZqFBxQFi8CsXOIbhy",
-      "spotify:track:6C8JkSqdFkE5LN2aXOa9cs",
-      "spotify:track:5hslUAKq9I9CG2bAulFkHN",
-      "spotify:track:2X9ZDo30Mck6whr2WzaEME",
-      "spotify:track:2uFaJJtFpPDc5Pa95XzTvg",
-      "spotify:track:5ASM6Qjiav2xPe7gRkQMsQ",
-      "spotify:track:3YZE5qDV7u1ZD1gZc47ZeR",
-      "spotify:track:4PS1e8f2LvuTFgUs1Cn3ON",
-      "spotify:track:0zOyefWJokSoOW8Y8eI3co",
-      "spotify:track:4vEvgcU9aSuI7yQyAXHDsl",
-      "spotify:track:2TE4xW3ImvpltVU0cPcKUn",
-      "spotify:track:7jTPldVF7Zt9KBQ94Mgr0M",
-      "spotify:track:5OzT0TU1E9CQu7UgtG85Gc",
-      "spotify:track:1VuAamHM7P3VQQEXYGG3Uu"
-          ];
-
-    // 隨機抽取其中一個網址並立即跳轉
-    const randomUrl = urls[Math.floor(Math.random() * urls.length)];
-    window.location.replace(randomUrl);
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎄 Christmas Song for you</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a472a, #2d5a27);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { font-size: 28px; margin-bottom: 10px; }
+    p { font-size: 16px; opacity: 0.9; margin-bottom: 30px; line-height: 1.5; }
+    .btn {
+      background-color: #d42426;
+      color: white;
+      text-decoration: none;
+      padding: 18px 36px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .btn:active { transform: scale(0.95); }
+    .footer { margin-top: 40px; font-size: 13px; opacity: 0.7; }
+  </style>
 </head>
 <body>
-  <p>Christmas Song for you. Regards, William So 2027xmas</p>
+  <h1>🎅 Merry Christmas!</h1>
+  <p>Merry Christmas & Happy New Year.</p>
+  <a id="play-btn" class="btn" href="#">🎁 點擊開啟歌曲</a>
+  <div class="footer">Christmas Song for you.<br>Regards, William So 2027xmas</div>
+
+  <script>
+    const trackIds = [
+      "6tjituizSxwSmBB5vtgHZE",
+      "2FRnf9qhLbvw8fu4IBXx78",
+      "7uoFMmxln0GPXQ0AcCBXRq",
+      "0bYg9bo50gSsH3LtXe2SQn",
+      "09OojFvtrM9YRzRjnXqJjA",
+      "3hBXvHLlTHvnbwrPbeoyAj",
+      "3VTNVsTTu05dmTsVFrmGpK",
+      "2O3MQ6H3gjrIWDcpeTrikT",
+      "4fzyvSu73BhGvi96p2zwjL",
+      "0lLdorYw7lVrJydTINhWdI",
+      "7MSYSOobsombc1mbDWFxtD",
+      "3bH2Eu9A9ymI4UnGHRmoXg",
+      "3Z3QhZAZpqwZa1phsbQ3JZ",
+      "3QIoEi8Enr9uHffwInGIsC",
+      "18uSfZqFBxQFi8CsXOIbhy",
+      "6C8JkSqdFkE5LN2aXOa9cs",
+      "5hslUAKq9I9CG2bAulFkHN",
+      "2X9ZDo30Mck6whr2WzaEME",
+      "2uFaJJtFpPDc5Pa95XzTvg",
+      "5ASM6Qjiav2xPe7gRkQMsQ",
+      "3YZE5qDV7u1ZD1gZc47ZeR",
+      "4PS1e8f2LvuTFgUs1Cn3ON",
+      "0zOyefWJokSoOW8Y8eI3co",
+      "4vEvgcU9aSuI7yQyAXHDsl",
+      "2TE4xW3ImvpltVU0cPcKUn",
+      "7jTPldVF7Zt9KBQ94Mgr0M",
+      "5OzT0TU1E9CQu7UgtG85Gc",
+      "1VuAamHM7P3VQQEXYGG3Uu"
+    ];
+
+    const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
+    document.getElementById("play-btn").href = "https://spotify.com" + randomId;
+  </script>
 </body>
 </html>
