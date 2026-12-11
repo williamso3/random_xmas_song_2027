@@ -394,9 +394,9 @@
       height = canvas.height = window.innerHeight;
     });
 
-    // 設定最少 30 片，最多 200 片雪花
-    const minSnow = 30;
-    const maxSnow = 900;
+    // 設定最少 1 片，最多 9000 片雪花
+    const minSnow = 1;
+    const maxSnow = 9000;
     const randomCount = Math.floor(Math.random() * (maxSnow - minSnow + 1)) + minSnow;
 
     const snowflakes = Array.from({ length: randomCount }, function() {
