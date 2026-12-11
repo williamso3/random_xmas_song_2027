@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #1a472a, #2d5a27);
+      background: linear-gradient(180deg, #0f291e 0%, #1a472a 65%, #245232 100%);
       color: white;
       display: flex;
       flex-direction: column;
@@ -16,9 +16,10 @@
       min-height: 100vh;
       margin: 0;
       text-align: center;
-      padding: 20px;
+      padding: 20px 20px 150px 20px;
       box-sizing: border-box;
       overflow-x: hidden;
+      position: relative;
     }
 
     /* 背景飄雪畫布 */
@@ -32,20 +33,20 @@
       z-index: 1;
     }
 
-    /* 確保文字與互動元件在雪花上層 */
+    /* 確保前景互動元件在最上層 */
     h1, .gift-wrapper, .player-box, .footer {
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
-    h1 { font-size: 28px; margin-bottom: 16px; }
+    h1 { font-size: 28px; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
 
     /* --- 禮物盒區塊 --- */
     .gift-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 40px 0;
+      margin: 30px 0;
       cursor: pointer;
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
@@ -64,12 +65,11 @@
 
     .gift-container {
       position: relative;
-      width: 150px;
-      height: 150px;
+      width: 140px;
+      height: 140px;
       animation: wobble 2.5s infinite ease-in-out;
     }
 
-    /* 禮物盒輕微晃動吸引點擊 */
     @keyframes wobble {
       0%, 100% { transform: rotate(0deg); }
       15% { transform: rotate(-3deg); }
@@ -82,8 +82,8 @@
     .gift-box {
       position: absolute;
       bottom: 0;
-      width: 150px;
-      height: 115px;
+      width: 140px;
+      height: 105px;
       background: #d62828;
       border-radius: 0 0 10px 10px;
       box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
@@ -94,7 +94,7 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: 28px;
+      width: 26px;
       height: 100%;
       background: #ffb703;
     }
@@ -103,8 +103,8 @@
       position: absolute;
       top: 10px;
       left: -10px;
-      width: 170px;
-      height: 32px;
+      width: 160px;
+      height: 30px;
       background: #e63946;
       border-radius: 6px;
       box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
@@ -118,7 +118,7 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: 28px;
+      width: 26px;
       height: 100%;
       background: #ffb703;
     }
@@ -126,26 +126,17 @@
     .gift-lid::after {
       content: "🎀";
       position: absolute;
-      top: -30px;
+      top: -28px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 34px;
+      font-size: 32px;
     }
 
-    /* 打開禮物時的動畫狀態 */
-    .gift-wrapper.opening .gift-container {
-      animation: none;
-    }
-    .gift-wrapper.opening .gift-lid {
-      transform: translateY(-80px) rotate(25deg);
-    }
-    .gift-wrapper.fade-out {
-      opacity: 0;
-      transform: scale(0.8);
-      pointer-events: none;
-    }
+    .gift-wrapper.opening .gift-container { animation: none; }
+    .gift-wrapper.opening .gift-lid { transform: translateY(-75px) rotate(25deg); }
+    .gift-wrapper.fade-out { opacity: 0; transform: scale(0.8); pointer-events: none; }
 
-    /* --- Spotify 播放器（預設隱藏，打開後彈出） --- */
+    /* --- Spotify 播放器 --- */
     .player-box {
       display: none;
       width: 100%;
@@ -158,16 +149,252 @@
       transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .player-box.show {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
+    .player-box.show { opacity: 1; transform: scale(1) translateY(0); }
 
     .footer { 
-      margin-top: 30px; 
-      font-size: 20px; 
-      opacity: 0.85; 
+      margin-top: 24px; 
+      font-size: 18px; 
+      opacity: 0.9; 
       line-height: 1.5; 
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    /* =========================================
+       底部背景場景：雪地、聖誕小屋、煙囪與聖誕老人
+       ========================================= */
+    .scene-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 185px; /* 稍微加高以容納彈出的對話框 */
+      pointer-events: none; /* 容器不阻擋點擊，讓聖誕老人本身可點擊 */
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .snow-ground {
+      position: absolute;
+      bottom: -15px;
+      left: -5%;
+      width: 110%;
+      height: 45px;
+      background: #f1f5f9;
+      border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+      box-shadow: 0 -5px 15px rgba(255,255,255,0.2);
+    }
+
+    .house-wrapper {
+      position: absolute;
+      bottom: 22px;
+      right: 10%;
+      width: 120px;
+      height: 110px;
+    }
+
+    .chimney {
+      position: absolute;
+      top: 5px;
+      right: 20px;
+      width: 24px;
+      height: 40px;
+      background: #7f1d1d;
+      border-radius: 2px 2px 0 0;
+      z-index: 2;
+    }
+    .chimney::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -3px;
+      width: 30px;
+      height: 7px;
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -15px;
+      right: 26px;
+      font-size: 14px;
+      opacity: 0;
+      animation: smokeRise 3s infinite ease-out;
+    }
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+      100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+    }
+
+    .roof {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 60px solid transparent;
+      border-right: 60px solid transparent;
+      border-bottom: 45px solid #991b1b;
+      z-index: 3;
+    }
+    .roof::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -62px;
+      width: 0;
+      height: 0;
+      border-left: 62px solid transparent;
+      border-right: 62px solid transparent;
+      border-bottom: 12px solid #ffffff;
+    }
+
+    .house-body {
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      width: 96px;
+      height: 55px;
+      background: #b45309;
+      border-radius: 0 0 4px 4px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+
+    .window {
+      width: 22px;
+      height: 22px;
+      background: #fef08a;
+      border: 2px solid #78350f;
+      box-shadow: 0 0 12px #fde047;
+      position: relative;
+    }
+    .window::before, .window::after {
+      content: "";
+      position: absolute;
+      background: #78350f;
+    }
+    .window::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+    .window::after { left: 50%; top: 0; height: 100%; width: 2px; transform: translateX(-50%); }
+
+    .door {
+      width: 20px;
+      height: 34px;
+      background: #451a03;
+      align-self: flex-end;
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* --- 聖誕老人與禮物袋（加入可點擊互動） --- */
+    .santa {
+      position: absolute;
+      font-size: 30px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      transition: all 0.5s ease;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4));
+      pointer-events: auto; /* 允許點擊聖誕老人 */
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .santa:active {
+      transform: scale(1.15);
+    }
+    .santa .bag {
+      font-size: 20px;
+      margin-left: -4px;
+    }
+
+    /* --- 聖誕老人祝福對話氣泡框 --- */
+    .santa-speech {
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      background: #ffffff;
+      color: #1f2937;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 10;
+    }
+
+    /* 氣泡框下方的小三角形尖角 */
+    .santa-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    /* 顯示對話框的狀態 */
+    .santa-speech.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* 狀態 1：12月10-15日 在路上 */
+    .santa.on-road {
+      bottom: 24px;
+      left: 18%;
+      z-index: 4;
+      animation: walkBounce 0.8s infinite alternate ease-in-out;
+    }
+    @keyframes walkBounce {
+      0% { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    /* 狀態 2：12月16-20日 爬上屋頂 */
+    .santa.on-roof {
+      bottom: 78px;
+      right: calc(10% + 48px);
+      z-index: 4;
+      animation: roofReady 1.2s infinite alternate ease-in-out;
+    }
+    @keyframes roofReady {
+      0% { transform: translateY(0) rotate(-10deg); }
+      100% { transform: translateY(-3px) rotate(-6deg); }
+    }
+
+    /* 狀態 3：12月21-25日 進入煙囪 */
+    .santa.in-chimney {
+      bottom: 102px;
+      right: calc(10% + 14px);
+      z-index: 4; /* 設為 4 確保對話氣泡框不會被屋頂遮住 */
+      animation: chimneySlide 1.5s infinite alternate ease-in-out;
+    }
+    /* 鑽煙囪時讓氣泡框稍微往左偏一點，避免超出手機右邊界 */
+    .santa.in-chimney .santa-speech {
+      left: 10%;
+    }
+    .santa.in-chimney .santa-speech::after {
+      left: 75%;
+    }
+    @keyframes chimneySlide {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(8px); }
+    }
+
+    /* 狀態 4：12月26日後消失 */
+    .santa.hidden {
+      display: none;
     }
   </style>
 </head>
@@ -179,127 +406,5 @@
   
   <!-- 禮物盒互動區 -->
   <div class="gift-wrapper" id="gift-wrapper">
-    <div class="gift-hint">🎁 Please click to open gift box 🎁</div>
+    <div class="gift-hint">🎁 點擊打開你的聖誕音樂禮物 🎁</div>
     <div class="gift-container">
-      <div class="gift-lid"></div>
-      <div class="gift-box"></div>
-    </div>
-  </div>
-
-  <!-- Spotify 播放器 -->
-  <div class="player-box" id="player-box">
-    <iframe id="spotify-player" style="border-radius:12px" src="" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-  </div>
-
-  <div class="footer">Wishing you peace❄️, joy🥳, and a wonderful holiday season.<br>William So 2027</div>
-
-  <script>
-    // 1. 隨機載入 Spotify 聖誕歌曲
-    const trackIds = [
-      "6tjituizSxwSmBB5vtgHZE",
-      "2FRnf9qhLbvw8fu4IBXx78",
-      "7uoFMmxln0GPXQ0AcCBXRq",
-      "0bYg9bo50gSsH3LtXe2SQn",
-      "09OojFvtrM9YRzRjnXqJjA",
-      "3hBXvHLlTHvnbwrPbeoyAj",
-      "3VTNVsTTu05dmTsVFrmGpK",
-      "2O3MQ6H3gjrIWDcpeTrikT",
-      "4fzyvSu73BhGvi96p2zwjL",
-      "0lLdorYw7lVrJydTINhWdI",
-      "7MSYSOobsombc1mbDWFxtD",
-      "3bH2Eu9A9ymI4UnGHRmoXg",
-      "3Z3QhZAZpqwZa1phsbQ3JZ",
-      "3QIoEi8Enr9uHffwInGIsC",
-      "18uSfZqFBxQFi8CsXOIbhy",
-      "6C8JkSqdFkE5LN2aXOa9cs",
-      "5hslUAKq9I9CG2bAulFkHN",
-      "2X9ZDo30Mck6whr2WzaEME",
-      "2uFaJJtFpPDc5Pa95XzTvg",
-      "5ASM6Qjiav2xPe7gRkQMsQ",
-      "3YZE5qDV7u1ZD1gZc47ZeR",
-      "4PS1e8f2LvuTFgUs1Cn3ON",
-      "0zOyefWJokSoOW8Y8eI3co",
-      "4vEvgcU9aSuI7yQyAXHDsl",
-      "2TE4xW3ImvpltVU0cPcKUn",
-      "7jTPldVF7Zt9KBQ94Mgr0M",
-      "5OzT0TU1E9CQu7UgtG85Gc",
-      "1VuAamHM7P3VQQEXYGG3Uu"
-    ];
-
-    const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
-    const embedUrl = "https://open." + "spotify" + ".com/embed/track/" + randomId + "?utm_source=generator";
-    document.getElementById("spotify-player").src = embedUrl;
-
-    // 2. 點擊打開禮物盒動畫
-    const giftWrapper = document.getElementById('gift-wrapper');
-    const playerBox = document.getElementById('player-box');
-    let isOpened = false;
-
-    giftWrapper.addEventListener('click', () => {
-      if (isOpened) return;
-      isOpened = true;
-
-      // 掀開盒蓋
-      giftWrapper.classList.add('opening');
-
-      // 0.45秒後讓禮物盒淡出
-      setTimeout(() => {
-        giftWrapper.classList.add('fade-out');
-      }, 450);
-
-      // 0.85秒後隱藏禮物盒並彈出 Spotify 播放器
-      setTimeout(() => {
-        giftWrapper.style.display = 'none';
-        playerBox.style.display = 'block';
-        // 觸發瀏覽器重繪以執行彈出動畫
-        requestAnimationFrame(() => {
-          playerBox.classList.add('show');
-        });
-      }, 850);
-    });
-
-    // 3. 背景飄雪效果
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const snowflakes = Array.from({ length: 80 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 3 + 1.5,
-      speedY: Math.random() * 1.2 + 0.5,
-      speedX: Math.random() * 0.8 - 0.4,
-      opacity: Math.random() * 0.6 + 0.3
-    }));
-
-    function drawSnow() {
-      ctx.clearRect(0, 0, width, height);
-      snowflakes.forEach(flake => {
-        ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-        ctx.fill();
-
-        flake.y += flake.speedY;
-        flake.x += flake.speedX;
-
-        if (flake.y > height) {
-          flake.y = -flake.radius;
-          flake.x = Math.random() * width;
-        }
-        if (flake.x > width) flake.x = 0;
-        if (flake.x < 0) flake.x = width;
-      });
-      requestAnimationFrame(drawSnow);
-    }
-
-    drawSnow();
-  </script>
-</body>
-</html>
