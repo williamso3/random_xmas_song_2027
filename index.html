@@ -383,7 +383,7 @@
       }, 850);
     });
 
-    // 4. 背景飄雪
+        // 4. 背景飄雪（每次重新整理隨機雪量）
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -394,7 +394,12 @@
       height = canvas.height = window.innerHeight;
     });
 
-    const snowflakes = Array.from({ length: 80 }, function() {
+    // 設定最少 30 片，最多 200 片雪花
+    const minSnow = 30;
+    const maxSnow = 200;
+    const randomCount = Math.floor(Math.random() * (maxSnow - minSnow + 1)) + minSnow;
+
+    const snowflakes = Array.from({ length: randomCount }, function() {
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -426,6 +431,7 @@
       requestAnimationFrame(drawSnow);
     }
     drawSnow();
+
   </script>
 </body>
 </html>
