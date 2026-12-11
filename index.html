@@ -263,7 +263,7 @@
   <h1>🎅 Merry Christmas!🎄</h1>
 
   <div class="gift-wrapper" id="gift-wrapper">
-    <div class="gift-hint">🎁 點擊打開你的聖誕音樂禮物 🎁</div>
+    <div class="gift-hint">🎁 Click to open gift box 🎁</div>
     <div class="gift-container">
       <div class="gift-lid"></div>
       <div class="gift-box"></div>
@@ -301,19 +301,19 @@
 
     const santaQuotes = {
       'on-road': [
-        "Ho Ho Ho! 正在趕路送禮物給你！🎁",
-        "雪好大呀，但你的音樂禮物快到了！❄️",
-        "Merry Christmas! 準備好收禮物了嗎？🎄"
+        "Ho Ho Ho!🎁",
+        "Snowing！❄️",
+        "Merry Christmas!🎄"
       ],
       'on-roof': [
-        "呼～終於爬上屋頂了！🏠",
-        "噓！別吵醒大家，我要找煙囪囉🤫",
-        "屋頂風景真好，祝你聖誕快樂！✨"
+        "Oh！on the roof🏠",
+        "Shhhh！🤫",
+        "Silent Night！✨"
       ],
       'in-chimney': [
-        "嘿咻！禮物袋差點卡在煙囪裡啦！🎒",
-        "Ho Ho Ho! 聖誕快樂，禮物送達！🎅",
-        "祝你新的一年充滿音樂與喜悅！🎶"
+        "Gift bag！🎒",
+        "Gift Arrived！🎅",
+        "Merry Christmas & Happy new year！🎶"
       ]
     };
 
@@ -324,10 +324,10 @@
 
       santaEl.className = 'santa';
       if (month === 12) {
-        if (day >= 10 && day <= 15) {
+        if (day >= 15 && day <= 16) {
           currentStage = 'on-road';
           santaEl.classList.add('on-road');
-        } else if (day >= 16 && day <= 20) {
+        } else if (day >= 17 && day <= 20) {
           currentStage = 'on-roof';
           santaEl.classList.add('on-roof');
         } else if (day >= 21 && day <= 25) {
