@@ -220,11 +220,11 @@
       100% { transform: rotate(4deg); }
     }
 
-    /* --- 鹿車（在天空飛過） --- */
+     /* --- 鹿車（精準定位在小屋屋頂正上方） --- */
     .sleigh {
       position: absolute;
-      top: 25px;
-      left: 15%;
+      bottom: 145px; /* 剛好在屋頂尖端與煙囪上方 */
+      right: calc(10% + 10px); /* 對齊小屋的右側位置 */
       font-size: 28px;
       line-height: 1;
       display: none;
@@ -235,8 +235,9 @@
 
     @keyframes sleighFly {
       0% { transform: translate(0, 0) rotate(-3deg); }
-      100% { transform: translate(18px, -10px) rotate(2deg); }
+      100% { transform: translate(-12px, -8px) rotate(2deg); }
     }
+
   </style>
 </head>
 <body>
@@ -245,7 +246,7 @@
   <h1>🎅 Merry Christmas!🎄</h1>
 
   <div class="gift-wrapper" id="gift-wrapper">
-    <div class="gift-hint">🎁 點擊打開你的聖誕音樂禮物 🎁</div>
+    <div class="gift-hint">🎁 Click to open gift box 🎁</div>
     <div class="gift-container">
       <div class="gift-lid"></div>
       <div class="gift-box"></div>
@@ -304,10 +305,10 @@
       s3.style.display = 'none';
 
       if (month === 12) {
-        if (day >= 10 && day <= 15) {
-          // 第一時段（12月10-15日）：甚麼都沒有
-        } else if (day >= 16 && day <= 18) {
-          // 第二時段（12月16-18日）：出現一個雪人在屋旁
+        if (day >= 10 && day <= 16) {
+          // 第一時段（12月10-16日）：甚麼都沒有
+        } else if (day >= 17 && day <= 18) {
+          // 第二時段（12月17-18日）：出現一個雪人在屋旁
           s1.style.display = 'block';
         } else if (day >= 19 && day <= 21) {
           // 第三時段（12月19-21日）：出現鹿車
