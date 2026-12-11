@@ -111,7 +111,6 @@
     .gift-wrapper.opening .gift-container { animation: none; }
     .gift-wrapper.opening .gift-lid { transform: translateY(-75px) rotate(25deg); }
     .gift-wrapper.fade-out { opacity: 0; transform: scale(0.8); pointer-events: none; }
-
     /* 播放器容器 */
     .player-box {
       display: none;
@@ -291,7 +290,6 @@
     </div>
     <div class="snow-ground"></div>
   </div>
-
   <script>
     // 1. 日期控制聖誕老人
     const TEST_DATE = null;
@@ -315,125 +313,141 @@
         "嘿咻！禮物袋差點卡在煙囪裡啦！🎒",
         "Ho Ho Ho! 聖誕快樂，禮物送達！🎅",
         "祝你新的一年充滿音樂與喜悅！🎶"
-]
-};
-function updateSantaByDate() {
-const now = TEST_DATE ? new Date(TEST_DATE) : new Date();
-const month = now.getMonth() + 1;
-const day = now.getDate();
-santaEl.className = 'santa';
-if (month === 12) {
-if (day >= 10 && day <= 15) {
-currentStage = 'on-road';
-santaEl.classList.add('on-road');
-} else if (day >= 16 && day <= 20) {
-currentStage = 'on-roof';
-santaEl.classList.add('on-roof');
-} else if (day >= 21 && day <= 25) {
-currentStage = 'in-chimney';
-santaEl.classList.add('in-chimney');
-} else {
-currentStage = 'hidden';
-santaEl.classList.add('hidden');
-}
-} else {
-currentStage = 'hidden';
-santaEl.classList.add('hidden');
-}
-}
-updateSantaByDate();
-santaEl.addEventListener('click', function(e) {
-e.stopPropagation();
-const quotes = santaQuotes[currentStage] || ["Ho Ho Ho! Merry Christmas! 🎄"];
-let nextQuote = quotes[Math.floor(Math.random() * quotes.length)];
-if (quotes.length > 1 && nextQuote === speechEl.textContent) {
-nextQuote = quotes[(quotes.indexOf(nextQuote) + 1) % quotes.length];
-}
-speechEl.textContent = nextQuote;
-speechEl.classList.add('show');
-clearTimeout(speechTimer);
-speechTimer = setTimeout(function() {
-speechEl.classList.remove('show');
-}, 3500);
-});
-// 2. 動態建立 Spotify 播放器
-const trackIds = [
-"6tjituizSxwSmBB5vtgHZE", "2FRnf9qhLbvw8fu4IBXx78", "7uoFMmxln0GPXQ0AcCBXRq",
-"0bYg9bo50gSsH3LtXe2SQn", "09OojFvtrM9YRzRjnXqJjA", "3hBXvHLlTHvnbwrPbeoyAj",
-"3VTNVsTTu05dmTsVFrmGpK", "2O3MQ6H3gjrIWDcpeTrikT", "4fzyvSu73BhGvi96p2zwjL",
-"0lLdorYw7lVrJydTINhWdI", "7MSYSOobsombc1mbDWFxtD", "3bH2Eu9A9ymI4UnGHRmoXg",
-"3Z3QhZAZpqwZa1phsbQ3JZ", "3QIoEi8Enr9uHffwInGIsC", "18uSfZqFBxQFi8CsXOIbhy",
-"6C8JkSqdFkE5LN2aXOa9cs", "5hslUAKq9I9CG2bAulFkHN", "2X9ZDo30Mck6whr2WzaEME",
-"2uFaJJtFpPDc5Pa95XzTvg", "5ASM6Qjiav2xPe7gRkQMsQ", "3YZE5qDV7u1ZD1gZc47ZeR",
-"4PS1e8f2LvuTFgUs1Cn3ON", "0zOyefWJokSoOW8Y8eI3co", "4vEvgcU9aSuI7yQyAXHDsl",
-"2TE4xW3ImvpltVU0cPcKUn", "7jTPldVF7Zt9KBQ94Mgr0M", "5OzT0TU1E9CQu7UgtG85Gc",
-"1VuAamHM7P3VQQEXYGG3Uu"
-];
-const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
-const playerBox = document.getElementById('player-box');
-const iframe = document.createElement('iframe');
-iframe.style.borderRadius = '12px';
-iframe.src = 'spotify.com' + randomId + '?utm_source=generator';
-iframe.width = '100%';
-iframe.height = '352';
-iframe.frameBorder = '0';
-iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-iframe.loading = 'lazy';
-playerBox.appendChild(iframe);
-// 3. 點擊打開禮物盒
-const giftWrapper = document.getElementById('gift-wrapper');
-let isOpened = false;
-giftWrapper.addEventListener('click', function() {
-if (isOpened) return;
-isOpened = true;
-giftWrapper.classList.add('opening');
-setTimeout(function() {
-giftWrapper.classList.add('fade-out');
-}, 450);
-setTimeout(function() {
-giftWrapper.style.display = 'none';
-playerBox.style.display = 'block';
-requestAnimationFrame(function() {
-playerBox.classList.add('show');
-});
-}, 850);
-});
-// 4. 背景飄雪
-const canvas = document.getElementById('snow-canvas');
-const ctx = canvas.getContext('2d');
-let width = canvas.width = window.innerWidth;
-let height = canvas.height = window.innerHeight;
-window.addEventListener('resize', function() {
-width = canvas.width = window.innerWidth;
-height = canvas.height = window.innerHeight;
-});
-const snowflakes = Array.from({ length: 80 }, function() {
-return {
-x: Math.random() * width,
-y: Math.random() * height,
-radius: Math.random() * 3 + 1.5,
-speedY: Math.random() * 1.2 + 0.5,
-speedX: Math.random() * 0.8 - 0.4,
-opacity: Math.random() * 0.6 + 0.3
-};
-});
-function drawSnow() {
-ctx.clearRect(0, 0, width, height);
-snowflakes.forEach(function(flake) {
-ctx.beginPath();
-ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(255, 255, 255, ' + flake.opacity + ')';
-ctx.fill();
-flake.y += flake.speedY;
-flake.x += flake.speedX;
-if (flake.y > height) {
-flake.y = -flake.radius;
-flake.x = Math.random() * width;
-}
-if (flake.x > width) flake.x = 0;
-if (flake.x < 0) flake.x = width;
-});
-requestAnimationFrame(drawSnow);
-}
-drawSnow();
+      ]
+    };
 
+    function updateSantaByDate() {
+      const now = TEST_DATE ? new Date(TEST_DATE) : new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+
+      santaEl.className = 'santa';
+      if (month === 12) {
+        if (day >= 10 && day <= 15) {
+          currentStage = 'on-road';
+          santaEl.classList.add('on-road');
+        } else if (day >= 16 && day <= 20) {
+          currentStage = 'on-roof';
+          santaEl.classList.add('on-roof');
+        } else if (day >= 21 && day <= 25) {
+          currentStage = 'in-chimney';
+          santaEl.classList.add('in-chimney');
+        } else {
+          currentStage = 'hidden';
+          santaEl.classList.add('hidden');
+        }
+      } else {
+        currentStage = 'hidden';
+        santaEl.classList.add('hidden');
+      }
+    }
+    updateSantaByDate();
+
+    santaEl.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const quotes = santaQuotes[currentStage] || ["Ho Ho Ho! Merry Christmas! 🎄"];
+      let nextQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      if (quotes.length > 1 && nextQuote === speechEl.textContent) {
+        nextQuote = quotes[(quotes.indexOf(nextQuote) + 1) % quotes.length];
+      }
+      speechEl.textContent = nextQuote;
+      speechEl.classList.add('show');
+      clearTimeout(speechTimer);
+      speechTimer = setTimeout(function() {
+        speechEl.classList.remove('show');
+      }, 3500);
+    });
+
+    // 2. 動態建立 Spotify 播放器
+    const trackIds = [
+      "6tjituizSxwSmBB5vtgHZE", "2FRnf9qhLbvw8fu4IBXx78", "7uoFMmxln0GPXQ0AcCBXRq",
+      "0bYg9bo50gSsH3LtXe2SQn", "09OojFvtrM9YRzRjnXqJjA", "3hBXvHLlTHvnbwrPbeoyAj",
+      "3VTNVsTTu05dmTsVFrmGpK", "2O3MQ6H3gjrIWDcpeTrikT", "4fzyvSu73BhGvi96p2zwjL",
+      "0lLdorYw7lVrJydTINhWdI", "7MSYSOobsombc1mbDWFxtD", "3bH2Eu9A9ymI4UnGHRmoXg",
+      "3Z3QhZAZpqwZa1phsbQ3JZ", "3QIoEi8Enr9uHffwInGIsC", "18uSfZqFBxQFi8CsXOIbhy",
+      "6C8JkSqdFkE5LN2aXOa9cs", "5hslUAKq9I9CG2bAulFkHN", "2X9ZDo30Mck6whr2WzaEME",
+      "2uFaJJtFpPDc5Pa95XzTvg", "5ASM6Qjiav2xPe7gRkQMsQ", "3YZE5qDV7u1ZD1gZc47ZeR",
+      "4PS1e8f2LvuTFgUs1Cn3ON", "0zOyefWJokSoOW8Y8eI3co", "4vEvgcU9aSuI7yQyAXHDsl",
+      "2TE4xW3ImvpltVU0cPcKUn", "7jTPldVF7Zt9KBQ94Mgr0M", "5OzT0TU1E9CQu7UgtG85Gc",
+      "1VuAamHM7P3VQQEXYGG3Uu"
+    ];
+    const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
+    const playerBox = document.getElementById('player-box');
+    const iframe = document.createElement('iframe');
+    iframe.style.borderRadius = '12px';
+    iframe.src = 'https://spotify.com' + randomId + '?utm_source=generator';
+    iframe.width = '100%';
+    iframe.height = '352';
+    iframe.frameBorder = '0';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    iframe.loading = 'lazy';
+    playerBox.appendChild(iframe);
+
+    // 3. 點擊打開禮物盒
+    const giftWrapper = document.getElementById('gift-wrapper');
+    let isOpened = false;
+
+    giftWrapper.addEventListener('click', function() {
+      if (isOpened) return;
+      isOpened = true;
+      giftWrapper.classList.add('opening');
+
+      setTimeout(function() {
+        giftWrapper.classList.add('fade-out');
+      }, 450);
+
+      setTimeout(function() {
+        giftWrapper.style.display = 'none';
+        playerBox.style.display = 'block';
+        requestAnimationFrame(function() {
+          playerBox.classList.add('show');
+        });
+      }, 850);
+    });
+
+    // 4. 背景飄雪
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', function() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const snowflakes = Array.from({ length: 80 }, function() {
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 3 + 1.5,
+        speedY: Math.random() * 1.2 + 0.5,
+        speedX: Math.random() * 0.8 - 0.4,
+        opacity: Math.random() * 0.6 + 0.3
+      };
+    });
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      snowflakes.forEach(function(flake) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + flake.opacity + ')';
+        ctx.fill();
+
+        flake.y += flake.speedY;
+        flake.x += flake.speedX;
+
+        if (flake.y > height) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
