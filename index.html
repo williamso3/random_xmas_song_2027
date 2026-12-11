@@ -290,7 +290,7 @@
     </div>
     <div class="snow-ground"></div>
   </div>
-  <script>
+   <script>
     // 1. 日期控制聖誕老人
     const TEST_DATE = null;
     const santaEl = document.getElementById('santa');
@@ -372,10 +372,12 @@
       "1VuAamHM7P3VQQEXYGG3Uu"
     ];
     const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
+    const domain = ["open", "spotify", "com"].join(".");
+    const path = ["embed", "track", randomId].join("/");
     const playerBox = document.getElementById('player-box');
     const iframe = document.createElement('iframe');
     iframe.style.borderRadius = '12px';
-    iframe.src = 'https://open.' + 'https://spotify.com' + randomId + '?utm_source=generator';
+    iframe.src = "https://" + domain + "/" + path + "?utm_source=generator";
     iframe.width = '100%';
     iframe.height = '352';
     iframe.frameBorder = '0';
