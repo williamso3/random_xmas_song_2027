@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎄 Christmas Song for you</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f291e 0%, #1a472a 65%, #245232 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px 20px 150px 20px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    h1, .gift-wrapper, .player-box, .footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+    /* 禮物盒 */
+    .gift-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 30px 0;
+      cursor: pointer;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-hint {
+      font-size: 16px;
+      margin-bottom: 45px;
+      letter-spacing: 1px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .gift-container {
+      position: relative;
+      width: 140px; height: 140px;
+      animation: wobble 2.5s infinite ease-in-out;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(-3deg); }
+      30% { transform: rotate(3deg); }
+      45% { transform: rotate(-2deg); }
+      60% { transform: rotate(2deg); }
+      75% { transform: rotate(0deg); }
+    }
+
+    .gift-box {
+      position: absolute; bottom: 0;
+      width: 140px; height: 105px;
+      background: #d62828;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .gift-box::before {
+      content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+      width: 26px; height: 100%; background: #ffb703;
+    }
+
+    .gift-lid {
+      position: absolute; top: 10px; left: -10px;
+      width: 160px; height: 30px;
+      background: #e63946;
+      border-radius: 6px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      transform-origin: bottom right;
+      z-index: 3;
+    }
+
+    .gift-lid::before {
+      content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+      width: 26px; height: 100%; background: #ffb703;
+    }
+
+    .gift-lid::after {
+      content: "🎀"; position: absolute; top: -28px; left: 50%;
+      transform: translateX(-50%); font-size: 32px;
+    }
+
+    .gift-wrapper.opening .gift-container { animation: none; }
+    .gift-wrapper.opening .gift-lid { transform: translateY(-75px) rotate(25deg); }
+    .gift-wrapper.fade-out { opacity: 0; transform: scale(0.8); pointer-events: none; }
+    /* 播放器容器 */
+    .player-box {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: scale(0.7) translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .player-box.show { opacity: 1; transform: scale(1) translateY(0); }
+
+    .footer {
+      margin-top: 24px; font-size: 18px; opacity: 0.9; line-height: 1.5;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    /* 底部場景 */
+    .scene-container {
+      position: fixed; bottom: 0; left: 0; width: 100%; height: 195px;
+      pointer-events: none; z-index: 5; overflow: hidden;
+    }
+
+    .snow-ground {
+      position: absolute; bottom: -15px; left: -5%; width: 110%; height: 45px;
+      background: #f1f5f9;
+      border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+      box-shadow: 0 -5px 15px rgba(255,255,255,0.2);
+    }
+
+    /* 小屋 */
+    .house-wrapper {
+      position: absolute; bottom: 22px; right: 10%; width: 120px; height: 110px;
+    }
+
+    .chimney {
+      position: absolute; top: 5px; right: 20px; width: 24px; height: 40px;
+      background: #7f1d1d; border-radius: 2px 2px 0 0; z-index: 2;
+    }
+    .chimney::after {
+      content: ""; position: absolute; top: -4px; left: -3px;
+      width: 30px; height: 7px; background: #fff; border-radius: 4px;
+    }
+
+    .smoke {
+      position: absolute; top: -15px; right: 26px; font-size: 14px;
+      opacity: 0; animation: smokeRise 3s infinite ease-out;
+    }
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+      100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+    }
+
+    .roof {
+      position: absolute; top: 15px; left: 0;
+      width: 120px; height: 45px;
+      background: #991b1b;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      z-index: 3;
+    }
+
+    .house-body {
+      position: absolute; bottom: 0; left: 12px; width: 96px; height: 55px;
+      background: #b45309; border-radius: 0 0 4px 4px; z-index: 2;
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 0 8px; box-sizing: border-box;
+    }
+
+    .window {
+      width: 22px; height: 22px; background: #fef08a;
+      border: 2px solid #78350f; box-shadow: 0 0 12px #fde047; position: relative;
+    }
+    .window::before, .window::after { content: ""; position: absolute; background: #78350f; }
+    .window::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+    .window::after { left: 50%; top: 0; height: 100%; width: 2px; transform: translateX(-50%); }
+
+    .door {
+      width: 20px; height: 34px; background: #451a03;
+      align-self: flex-end; border-radius: 3px 3px 0 0;
+    }
+
+    /* --- 雪人（在屋旁） --- */
+    .snowman-group {
+      position: absolute;
+      bottom: 22px;
+      right: calc(10% + 125px); /* 緊鄰小屋左側 */
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      z-index: 4;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3));
+    }
+
+    .snowman {
+      font-size: 32px;
+      line-height: 1;
+      display: none;
+      animation: snowmanSway 2.5s infinite alternate ease-in-out;
+    }
+    .snowman.small { font-size: 24px; animation-delay: 0.4s; }
+    .snowman.medium { font-size: 28px; animation-delay: 0.8s; }
+
+    @keyframes snowmanSway {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4deg); }
+    }
+
+     /* --- 鹿車（精準定位在小屋屋頂正上方） --- */
+    .sleigh {
+      position: absolute;
+      bottom: 145px; /* 剛好在屋頂尖端與煙囪上方 */
+      right: calc(10% + 10px); /* 對齊小屋的右側位置 */
+      font-size: 28px;
+      line-height: 1;
+      display: none;
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+      animation: sleighFly 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes sleighFly {
+      0% { transform: translate(0, 0) rotate(-3deg); }
+      100% { transform: translate(-12px, -8px) rotate(2deg); }
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <h1>🎅 Merry Christmas!🎄</h1>
+
+  <div class="gift-wrapper" id="gift-wrapper">
+    <div class="gift-hint">🎁 Click to open gift box 🎁</div>
+    <div class="gift-container">
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+    </div>
+  </div>
+
+  <div class="player-box" id="player-box"></div>
+
+  <div class="footer">Wishing you peace❄️, joy🥳, and a wonderful holiday season.<br>Lamily 2027</div>
+
+  <div class="scene-container">
+    <!-- 鹿車 -->
+    <div class="sleigh" id="sleigh">🛷🦌🦌</div>
+
+    <!-- 雪人群 -->
+    <div class="snowman-group" id="snowman-group">
+      <div class="snowman small" id="snowman-3">⛄</div>
+      <div class="snowman medium" id="snowman-2">⛄</div>
+      <div class="snowman" id="snowman-1">⛄</div>
+    </div>
+
+    <!-- 小屋 -->
+    <div class="house-wrapper">
+      <div class="smoke">💨</div>
+      <div class="chimney"></div>
+      <div class="roof"></div>
+      <div class="house-body">
+        <div class="window"></div>
+        <div class="door"></div>
+        <div class="window"></div>
+      </div>
+    </div>
+
+    <div class="snow-ground"></div>
+  </div>
+  <script>
+    // 1. 根據日期切換五個時段場景
+    // 【測試開關】：平時維持 null（自動抓系統日期）。
+    // 可填入 "2026-12-12"、"2026-12-17"、"2026-12-20"、"2026-12-22" 或 "2026-12-24" 測試五個時段
+    const TEST_DATE = null;
+
+    function updateSceneByDate() {
+      const now = TEST_DATE ? new Date(TEST_DATE) : new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+
+      const sleigh = document.getElementById('sleigh');
+      const s1 = document.getElementById('snowman-1');
+      const s2 = document.getElementById('snowman-2');
+      const s3 = document.getElementById('snowman-3');
+
+      // 預設全部隱藏（涵蓋第一時段 12月10-15日 及其他非活動日期）
+      sleigh.style.display = 'none';
+      s1.style.display = 'none';
+      s2.style.display = 'none';
+      s3.style.display = 'none';
+
+      if (month === 12) {
+        if (day >= 10 && day <= 16) {
+          // 第一時段（12月10-16日）：甚麼都沒有
+        } else if (day >= 17 && day <= 18) {
+          // 第二時段（12月17-18日）：出現一個雪人在屋旁
+          s1.style.display = 'block';
+        } else if (day >= 19 && day <= 21) {
+          // 第三時段（12月19-21日）：出現鹿車
+          sleigh.style.display = 'block';
+        } else if (day >= 22 && day <= 23) {
+          // 第四時段（12月22-23日）：出現雪人加鹿車
+          s1.style.display = 'block';
+          sleigh.style.display = 'block';
+        } else if (day >= 24 && day <= 25) {
+          // 第五時段（12月24-25日）：出現一堆雪人加鹿車
+          s1.style.display = 'block';
+          s2.style.display = 'block';
+          s3.style.display = 'block';
+          sleigh.style.display = 'block';
+        }
+      }
+    }
+    updateSceneByDate();
+
+    // 2. 動態建立 Spotify 播放器
+    const trackIds = [
+      "6tjituizSxwSmBB5vtgHZE", "2FRnf9qhLbvw8fu4IBXx78", "7uoFMmxln0GPXQ0AcCBXRq",
+      "0bYg9bo50gSsH3LtXe2SQn", "09OojFvtrM9YRzRjnXqJjA", "3hBXvHLlTHvnbwrPbeoyAj",
+      "3VTNVsTTu05dmTsVFrmGpK", "2O3MQ6H3gjrIWDcpeTrikT", "4fzyvSu73BhGvi96p2zwjL",
+      "0lLdorYw7lVrJydTINhWdI", "7MSYSOobsombc1mbDWFxtD", "3bH2Eu9A9ymI4UnGHRmoXg",
+      "3Z3QhZAZpqwZa1phsbQ3JZ", "3QIoEi8Enr9uHffwInGIsC", "18uSfZqFBxQFi8CsXOIbhy",
+      "6C8JkSqdFkE5LN2aXOa9cs", "5hslUAKq9I9CG2bAulFkHN", "2X9ZDo30Mck6whr2WzaEME",
+      "2uFaJJtFpPDc5Pa95XzTvg", "5ASM6Qjiav2xPe7gRkQMsQ", "3YZE5qDV7u1ZD1gZc47ZeR",
+      "4PS1e8f2LvuTFgUs1Cn3ON", "0zOyefWJokSoOW8Y8eI3co", "4vEvgcU9aSuI7yQyAXHDsl",
+      "2TE4xW3ImvpltVU0cPcKUn", "7jTPldVF7Zt9KBQ94Mgr0M", "5OzT0TU1E9CQu7UgtG85Gc",
+      "1VuAamHM7P3VQQEXYGG3Uu"
+    ];
+    const randomId = trackIds[Math.floor(Math.random() * trackIds.length)];
+    const domain = ["open", "spotify", "com"].join(".");
+    const path = ["embed", "track", randomId].join("/");
+    const playerBox = document.getElementById('player-box');
+    const iframe = document.createElement('iframe');
+    iframe.style.borderRadius = '12px';
+    iframe.src = "https://" + domain + "/" + path + "?utm_source=generator";
+    iframe.width = '100%';
+    iframe.height = '352';
+    iframe.frameBorder = '0';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    iframe.loading = 'lazy';
+    playerBox.appendChild(iframe);
+
+    // 3. 點擊打開禮物盒
+    const giftWrapper = document.getElementById('gift-wrapper');
+    let isOpened = false;
+
+    giftWrapper.addEventListener('click', function() {
+      if (isOpened) return;
+      isOpened = true;
+      giftWrapper.classList.add('opening');
+
+      setTimeout(function() {
+        giftWrapper.classList.add('fade-out');
+      }, 450);
+
+      setTimeout(function() {
+        giftWrapper.style.display = 'none';
+        playerBox.style.display = 'block';
+        requestAnimationFrame(function() {
+          playerBox.classList.add('show');
+        });
+      }, 850);
+    });
+
+    // 4. 背景飄雪
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', function() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const snowflakes = Array.from({ length: 80 }, function() {
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 3 + 1.5,
+        speedY: Math.random() * 1.2 + 0.5,
+        speedX: Math.random() * 0.8 - 0.4,
+        opacity: Math.random() * 0.6 + 0.3
+      };
+    });
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      snowflakes.forEach(function(flake) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + flake.opacity + ')';
+        ctx.fill();
+
+        flake.y += flake.speedY;
+        flake.x += flake.speedX;
+
+        if (flake.y > height) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
