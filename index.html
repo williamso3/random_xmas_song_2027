@@ -383,7 +383,7 @@
       }, 850);
     });
 
-        // 4. 背景飄雪（每次重新整理隨機雪量）
+         // 4. 背景飄雪（公式：1~10 × (1~10)³）
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -394,17 +394,22 @@
       height = canvas.height = window.innerHeight;
     });
 
-    // 設定最少 1 片，最多 9000 片雪花
-    const minSnow = 1;
-    const maxSnow = 9000;
-    const randomCount = Math.floor(Math.random() * (maxSnow - minSnow + 1)) + minSnow;
+    // 產生兩個 1 到 10 的隨機整數
+    const num1 = Math.floor(Math.random() * 10) + 1;
+    const num2 = Math.floor(Math.random() * 10) + 1;
+    
+    // 計算雪花數量：num1 × (num2 的 3 次方)
+    const randomCount = num1 * Math.pow(num2, 3);
+    
+    // (選用) 可以在瀏覽器的 F12 Console 看到這次抽到多少片雪花
+    console.log('本次雪花數量:', randomCount);
 
     const snowflakes = Array.from({ length: randomCount }, function() {
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         radius: Math.random() * 3 + 1.5,
-        speedY: Math.random() * 1.2 + 0.5,
+        speedY: Math.random() * Math.random() * Math.random() * Math.random() * 1.2 + 0.5,
         speedX: Math.random() * 0.8 - 0.4,
         opacity: Math.random() * 0.6 + 0.3
       };
@@ -431,6 +436,7 @@
       requestAnimationFrame(drawSnow);
     }
     drawSnow();
+
 
   </script>
 </body>
