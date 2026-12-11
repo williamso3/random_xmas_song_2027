@@ -22,7 +22,6 @@
       position: relative;
     }
 
-    /* 背景飄雪畫布 */
     #snow-canvas {
       position: fixed;
       top: 0;
@@ -33,7 +32,6 @@
       z-index: 1;
     }
 
-    /* 確保前景互動元件在最上層 */
     h1, .gift-wrapper, .player-box, .footer {
       position: relative;
       z-index: 5;
@@ -49,6 +47,7 @@
       margin: 30px 0;
       cursor: pointer;
       transition: opacity 0.5s ease, transform 0.5s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .gift-hint {
@@ -289,7 +288,7 @@
       border-radius: 3px 3px 0 0;
     }
 
-    /* --- 聖誕老人與禮物袋（可點擊互動） --- */
+    /* --- 聖誕老人與禮物袋 --- */
     .santa {
       position: absolute;
       font-size: 30px;
@@ -303,13 +302,8 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
-    .santa:active {
-      transform: scale(1.15);
-    }
-    .santa .bag {
-      font-size: 20px;
-      margin-left: -4px;
-    }
+    .santa:active { transform: scale(1.15); }
+    .santa .bag { font-size: 20px; margin-left: -4px; }
 
     /* --- 聖誕老人祝福對話氣泡框 --- */
     .santa-speech {
@@ -378,31 +372,24 @@
       z-index: 4;
       animation: chimneySlide 1.5s infinite alternate ease-in-out;
     }
-    .santa.in-chimney .santa-speech {
-      left: 10%;
-    }
-    .santa.in-chimney .santa-speech::after {
-      left: 75%;
-    }
+    .santa.in-chimney .santa-speech { left: 10%; }
+    .santa.in-chimney .santa-speech::after { left: 75%; }
     @keyframes chimneySlide {
       0% { transform: translateY(0); }
       100% { transform: translateY(8px); }
     }
 
     /* 狀態 4：12月26日後消失 */
-    .santa.hidden {
-      display: none;
-    }
+    .santa.hidden { display: none; }
   </style>
 </head>
 <body>
-  <!-- 飄雪背景 -->
   <canvas id="snow-canvas"></canvas>
 
   <h1>🎅 Merry Christmas!🎄</h1>
   
   <!-- 禮物盒互動區 -->
-  <div class="gift-wrapper" id="gift-wrapper">
+  <div class="gift-wrapper" id="gift-wrapper" onclick="openGift()">
     <div class="gift-hint">🎁 點擊打開你的聖誕音樂禮物 🎁</div>
     <div class="gift-container">
       <div class="gift-lid"></div>
