@@ -292,7 +292,7 @@
     // 1. 根據日期切換五個時段場景
     // 【測試開關】：平時維持 null（自動抓系統日期）。
     // 可填入 "2026-12-12"、"2026-12-17"、"2026-12-20"、"2026-12-22" 或 "2026-12-24" 測試五個時段
-    const TEST_DATE = "2026-12-24";
+    const TEST_DATE = null;
 
     function updateSceneByDate() {
       const now = TEST_DATE ? new Date(TEST_DATE) : new Date();
@@ -395,11 +395,11 @@
     });
 
     // 產生兩個 隨機整數
-    const num1 = Math.floor(Math.random() * 3) + 1;
-    const num2 = Math.floor(Math.random() * 8) ;
+    const num1 = Math.floor(Math.random() * 5) + 1;
+    const num2 = Math.floor(Math.random() * 10) ;
     
-    // 計算雪花數量：num1 + (num2 的 4 次方)
-    const randomCount = num1 * Math.pow(num2, 4);
+    // 計算雪花數量：num1 + (num2 的 3 次方)
+    const randomCount = num1 * Math.pow(num2, 3);
     
     // (選用) 可以在瀏覽器的 F12 Console 看到這次抽到多少片雪花
     console.log('本次雪花數量:', randomCount);
