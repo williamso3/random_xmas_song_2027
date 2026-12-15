@@ -35,102 +35,24 @@
       z-index: 1;
     }
 
-    h1, .gift-wrapper, .player-box, .footer {
+    h1, .player-box, .footer {
       position: relative;
       z-index: 10;
     }
 
     h1 { font-size: 28px; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
 
-    /* 禮物盒 */
-    .gift-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 30px 0;
-      cursor: pointer;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .gift-hint {
-      font-size: 16px;
-      margin-bottom: 45px;
-      letter-spacing: 1px;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.7; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.05); }
-    }
-
-    .gift-container {
-      position: relative;
-      width: 140px; height: 140px;
-      animation: wobble 2.5s infinite ease-in-out;
-    }
-
-    @keyframes wobble {
-      0%, 100% { transform: rotate(0deg); }
-      15% { transform: rotate(-3deg); }
-      30% { transform: rotate(3deg); }
-      45% { transform: rotate(-2deg); }
-      60% { transform: rotate(2deg); }
-      75% { transform: rotate(0deg); }
-    }
-
-    .gift-box {
-      position: absolute; bottom: 0;
-      width: 140px; height: 105px;
-      background: #d62828;
-      border-radius: 0 0 10px 10px;
-      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .gift-box::before {
-      content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-      width: 26px; height: 100%; background: #ffb703;
-    }
-
-    .gift-lid {
-      position: absolute; top: 10px; left: -10px;
-      width: 160px; height: 30px;
-      background: #e63946;
-      border-radius: 6px;
-      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-      transform-origin: bottom right;
-      z-index: 3;
-    }
-
-    .gift-lid::before {
-      content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-      width: 26px; height: 100%; background: #ffb703;
-    }
-
-    .gift-lid::after {
-      content: "🎀"; position: absolute; top: -28px; left: 50%;
-      transform: translateX(-50%); font-size: 32px;
-    }
-
-    .gift-wrapper.opening .gift-container { animation: none; }
-    .gift-wrapper.opening .gift-lid { transform: translateY(-75px) rotate(25deg); }
-    .gift-wrapper.fade-out { opacity: 0; transform: scale(0.8); pointer-events: none; }
     /* 播放器容器 */
     .player-box {
-      display: none;
+      display: block;
       width: 100%;
       max-width: 360px;
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-      opacity: 0;
-      transform: scale(0.7) translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 1;
     }
-    .player-box.show { opacity: 1; transform: scale(1) translateY(0); }
-
+  
     .footer {
       margin-top: 24px; font-size: 18px; opacity: 0.9; line-height: 1.5;
       text-shadow: 0 1px 4px rgba(0,0,0,0.5);
@@ -251,14 +173,6 @@
 
   <h1>🎅 Merry Christmas!🎄</h1>
 
-  <div class="gift-wrapper" id="gift-wrapper">
-    <div class="gift-hint">🎁 Click to open gift box 🎁</div>
-    <div class="gift-container">
-      <div class="gift-lid"></div>
-      <div class="gift-box"></div>
-    </div>
-  </div>
-
   <div class="player-box" id="player-box"></div>
 
   <div class="footer">Wishing you peace❄️, joy🥳, and a wonderful holiday season.<br>William So 2027</div>
@@ -311,10 +225,10 @@
       s3.style.display = 'none';
 
       if (month === 12) {
-        if (day >= 10 && day <= 16) {
-          // 第一時段（12月10-16日）：甚麼都沒有
-        } else if (day >= 17 && day <= 18) {
-          // 第二時段（12月17-18日）：出現一個雪人在屋旁
+        if (day >= 10 && day <= 15) {
+          // 第一時段（12月10-15日）：甚麼都沒有
+        } else if (day >= 16 && day <= 18) {
+          // 第二時段（12月16-18日）：出現一個雪人在屋旁
           s1.style.display = 'block';
         } else if (day >= 19 && day <= 21) {
           // 第三時段（12月19-21日）：出現鹿車
@@ -361,29 +275,7 @@
     iframe.loading = 'lazy';
     playerBox.appendChild(iframe);
 
-    // 3. 點擊打開禮物盒
-    const giftWrapper = document.getElementById('gift-wrapper');
-    let isOpened = false;
-
-    giftWrapper.addEventListener('click', function() {
-      if (isOpened) return;
-      isOpened = true;
-      giftWrapper.classList.add('opening');
-
-      setTimeout(function() {
-        giftWrapper.classList.add('fade-out');
-      }, 450);
-
-      setTimeout(function() {
-        giftWrapper.style.display = 'none';
-        playerBox.style.display = 'block';
-        requestAnimationFrame(function() {
-          playerBox.classList.add('show');
-        });
-      }, 850);
-    });
-
-         // 4. 背景飄雪（公式：1~10 × (1~10)³）
+    // 3. 背景飄雪（公式：1~10 × (1~10)³）
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -402,7 +294,7 @@
     const randomCount = num1 * Math.pow(num2, 3);
     
     // (選用) 可以在瀏覽器的 F12 Console 看到這次抽到多少片雪花
-    console.log('本次雪花數量:', randomCount);
+    console.log('snowflakecount:', randomCount);
 
     const snowflakes = Array.from({ length: randomCount }, function() {
       return {
